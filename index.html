@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandora flowers — Дом премиальных цветов в Бишкеке</title>
+  <meta name="description" content="Pandora flowers — дом премиальных цветов в Бишкеке. Авторские букеты от 2 500 сом, метровые розы до 100+ см, стабилизированные цветы. Фирменный шоколад в подарок к каждому букету и фотоотчёт до выезда курьера." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231E2A24'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23FAF8F3' text-anchor='middle'>P</text></svg>" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="./js/app.js" defer></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="nav-left">
+        <a href="#collection" class="nav-link" data-i18n="navCollection">Коллекция</a>
+        <a href="#atelier" class="nav-link" data-i18n="navAtelier">Ателье</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">О доме</a>
+        <a href="#delivery" class="nav-link" data-i18n="navDelivery">Доставка</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Открыть меню">
+        ☰ Меню
+      </button>
+
+      <a href="./" class="brand-logo" id="brand-home-link" aria-label="Pandora flowers — На главную">
+        <span class="brand-logo-main">PANDORA</span>
+        <span class="brand-logo-sub">flowers · bishkek</span>
+      </a>
+
+      <div class="nav-right">
+        <button type="button" class="icon-btn" id="open-services-btn">
+          <span class="btn-label" data-i18n="btnServices">Сервисы</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="icon-btn" id="open-favorites-btn">
+          <span class="btn-label" data-i18n="btnFavorites">Избранное</span>
+          <span class="count-badge" id="fav-count">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="open-cart-btn">
+          <span class="btn-label" data-i18n="btnCart">Корзина</span>
+          <span class="count-badge" id="cart-count">0</span>
+        </button>
+        <a href="?view=admin" class="admin-entry-link" id="toggle-admin-btn">Админ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav-panel hidden" id="mobile-nav-panel" aria-label="Мобильная навигация">
+    <a href="#collection" class="nav-link mobile-nav-item">Коллекция</a>
+    <a href="#atelier" class="nav-link mobile-nav-item">Ателье букета</a>
+    <a href="#about" class="nav-link mobile-nav-item">О доме Pandora</a>
+    <a href="#delivery" class="nav-link mobile-nav-item">Филиалы и доставка</a>
+    <button type="button" class="btn-secondary" id="mobile-open-services">Сервисы: квиз, трекер, клуб</button>
+    <a href="?view=admin" class="btn-secondary" id="mobile-open-admin">Админ-панель владельца</a>
+  </nav>
+
+  <!-- STOREFRONT VIEW -->
+  <main id="storefront-view">
+    <!-- 1. HERO SLIDER -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-slide-index" id="hero-slide-dots" role="tablist" aria-label="Слайды">
+            <button type="button" class="slide-dot-btn active" data-slide="0">01</button>
+            <button type="button" class="slide-dot-btn" data-slide="1">02</button>
+            <button type="button" class="slide-dot-btn" data-slide="2">03</button>
+          </div>
+          <h1 class="hero-title" id="hero-title">Дом премиальных цветов в Бишкеке</h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Авторские букеты от 2 500 сом, метровые розы и редкие стабилизированные композиции. К каждому букету дарим фирменный шоколад и отправляем фотоотчёт до выезда курьера.
+          </p>
+          <div class="hero-actions">
+            <a href="#collection" class="btn-primary" data-i18n="ctaWatch">Смотреть коллекцию</a>
+            <a href="#atelier" class="btn-text-link" data-i18n="ctaBuild">Собрать букет →</a>
+          </div>
+          <div class="hero-trust-row">
+            <span>★ 4.9 в 2ГИС (338 оценок)</span>
+            <span>+ Фирменный шоколад к каждому букету</span>
+            <span>Фотоотчёт перед доставкой</span>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-image-frame">
+            <img src="./assets/images/hero-bouquet-1-v2.jpg" alt="Премиальный букет Pandora flowers" id="hero-image" />
+            <span class="demo-photo-tag">Демо-фото · заменим на съёмку флористов</span>
+          </div>
+          <div class="bouquet-of-day-card" id="bouquet-of-day-card">
+            <div class="bod-eyebrow" id="bod-eyebrow">Букет дня · Авторский микс</div>
+            <h2 class="bod-title" id="bod-title">Sphera Ivory</h2>
+            <p class="bod-meta" id="bod-meta">Садовые розы Дэвид Остин, ранункулюс, олива · + шоколад</p>
+            <div class="bod-footer">
+              <span class="bod-price" id="bod-price">5 800 сом <small style="color:var(--ink-light);font-weight:400">(демо)</small></span>
+              <button type="button" class="bod-btn" id="bod-add-btn">В корзину →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OPEN GALLERY CATALOG -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Коллекция · 20 композиций</div>
+            <h2 class="section-title">Открытая галерея букетов</h2>
+          </div>
+          <p class="section-note">
+            Ориентир старта коллекции — от 2 500 сом. Конкретные цены карточек и фото отмечены как демо до утверждения актуального прайса владельцем. К каждому заказу — фирменный шоколад в подарок.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Категории букетов"></div>
+
+          <div class="catalog-toolbar">
+            <div class="toolbar-left">
+              <input type="search" class="search-input" id="catalog-search" placeholder="Поиск по цветам или названию..." aria-label="Поиск по каталогу" />
+              <div class="height-filter-group" id="rose-height-filter">
+                <span class="height-label">Высота роз:</span>
+              </div>
+            </div>
+            <select class="select-input" id="catalog-sort" aria-label="Сортировка">
+              <option value="featured">По умолчанию</option>
+              <option value="price-asc">Сначала доступнее</option>
+              <option value="price-desc">Сначала премиальные</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. HONEST ATELIER (#atelier) -->
+    <section class="section atelier-section" id="atelier">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Индивидуальная сборка</div>
+            <h2 class="section-title">Ателье букета</h2>
+          </div>
+          <p class="section-note">
+            Честный конструктор с живой формулой стоимости: выберите количество стеблей, один из 14 оттенков, высоту до 100+ см, упаковку и ленту.
+          </p>
+        </div>
+
+        <div class="atelier-layout">
+          <div class="atelier-controls">
+            <div>
+              <h3 class="atelier-step-title">1. Количество стеблей</h3>
+              <div class="pill-grid" id="atelier-stems-presets"></div>
+              <div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+                <label for="atelier-custom-stems" style="font-size:13px;color:var(--ink-muted);">Своё число (от 3 до 301):</label>
+                <input type="number" id="atelier-custom-stems" class="text-input" min="3" max="301" value="15" style="width:110px;" />
+              </div>
+            </div>
+
+            <div>
+              <h3 class="atelier-step-title">2. Оттенок розы (14 палитр)</h3>
+              <div class="shades-grid" id="atelier-shades-grid"></div>
+            </div>
+
+            <div>
+              <h3 class="atelier-step-title">3. Длина стебля</h3>
+              <div class="pill-grid" id="atelier-length-pills"></div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <h3 class="atelier-step-title">4. Упаковка</h3>
+                <div class="pill-grid" id="atelier-wrap-pills"></div>
+              </div>
+              <div>
+                <h3 class="atelier-step-title">5. Лента</h3>
+                <div class="pill-grid" id="atelier-ribbon-pills"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="atelier-preview-card">
+            <div class="atelier-visual-canvas" id="atelier-visual-canvas"></div>
+
+            <div class="atelier-formula-list" id="atelier-formula-list"></div>
+
+            <div class="atelier-total-row">
+              <div>
+                <div style="font-size:12px;color:var(--ink-muted);">Расчёт (демо-ориентир)</div>
+                <div style="font-size:12px;color:var(--gold);">+ Фирменный шоколад в подарок</div>
+              </div>
+              <div class="atelier-total-price" id="atelier-total-price">0 сом</div>
+            </div>
+
+            <button type="button" class="btn-primary" id="atelier-add-btn" style="width:100%;">
+              Добавить авторский букет в корзину
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOOKBOOK & WHY PANDORA -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-media">
+            <img src="./assets/images/chocolate-gift-v2.jpg" alt="Фирменный шоколад и свежие розы Pandora flowers" />
+            <span class="demo-photo-tag">Фирменный комплимент Pandora</span>
+          </div>
+          <div>
+            <div class="section-eyebrow">Почему Pandora flowers</div>
+            <h2 class="section-title">Не «базарные» букеты, а продуманная эстетика</h2>
+            <p style="color:var(--ink-muted);margin-top:16px;">
+              Сообщество более <strong>90 338 подписчиков</strong> в Instagram (@pandora__flowers, 1 980 публикаций) и рейтинг <strong>4.9 в 2ГИС</strong> построены на внимании к каждой детали — от свежести среза до финальной ленты.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <h3 class="pillar-title">Фирменный шоколад в подарок</h3>
+                <p class="pillar-desc">Вкладываем фирменный шоколад к каждому букету — визитная карточка дома Pandora.</p>
+              </div>
+              <div class="pillar-item">
+                <h3 class="pillar-title">Фотоотчёт до выезда</h3>
+                <p class="pillar-desc">При предзаказе присылаем фото вечером и перед самой отправкой курьера.</p>
+              </div>
+              <div class="pillar-item">
+                <h3 class="pillar-title">Стойкость 9+ дней</h3>
+                <p class="pillar-desc">Гости отмечают в отзывах 2ГИС, что букеты стоят 9 дней и дольше при базовом уходе.</p>
+              </div>
+              <div class="pillar-item">
+                <h3 class="pillar-title">Стабилизированные цветы</h3>
+                <p class="pillar-desc">Сильная ниша для интерьеров Бишкека — живая эстетика, которая не увядает годами.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Florist Role Slots (no fabricated names or AI portraits) -->
+        <div class="team-slots-grid">
+          <div class="team-slot-card">
+            <div class="section-eyebrow">Слот команды · 01</div>
+            <h3 class="team-slot-role">Шеф-флорист дома</h3>
+            <p class="team-slot-meta">Слот под реальное фото, имя и специализацию мастера после утверждения с владельцем.</p>
+          </div>
+          <div class="team-slot-card">
+            <div class="section-eyebrow">Слот команды · 02</div>
+            <h3 class="team-slot-role">Флорист авторских миксов</h3>
+            <p class="team-slot-meta">Слот под реальное фото и портфолио мастера по нестандартным композициям.</p>
+          </div>
+          <div class="team-slot-card">
+            <div class="section-eyebrow">Слот команды · 03</div>
+            <h3 class="team-slot-role">Мастер стабилизированных и event-форм</h3>
+            <p class="team-slot-meta">Слот под реальное фото декоратора праздников и интерьерных букетов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BRANCHES & DELIVERY -->
+    <section class="section" id="delivery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Бишкек · Ежедневно 09:00 – 24:00</div>
+            <h2 class="section-title">Филиалы и доставка</h2>
+          </div>
+          <p class="section-note">
+            Быстрая сборка и доставка по Бишкеку до полуночи. Бесплатная доставка при заказе от 10 000 сом или гранд-букетов из 101 розы.
+          </p>
+        </div>
+
+        <div class="branches-grid" id="branches-grid"></div>
+        <p style="font-size:12px;color:var(--ink-light);margin-top:16px;">
+          Примечание для запуска: в архивных публикациях 2023 г. также упоминался адрес пр. Чуй, 128 — перед публикацией уточнить у владельца актуальность точки.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN VIEW (/admin) -->
+  <main id="admin-view" class="admin-shell hidden">
+    <div class="container">
+      <div class="admin-topbar">
+        <div>
+          <div class="section-eyebrow">Pandora flowers · Управление домом</div>
+          <h1 class="section-title">Админ-панель</h1>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="admin-reset-demo-btn">Сбросить демо-данные</button>
+          <a href="./" class="btn-primary" id="admin-back-store-btn">← Вернуться на витрину</a>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="admin-tabs">
+        <button type="button" class="admin-tab active" data-admin-tab="overview">Обзор и KPI</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">Заказы и фотоотчёт</button>
+        <button type="button" class="admin-tab" data-admin-tab="products">Товары (CRUD)</button>
+        <button type="button" class="admin-tab" data-admin-tab="promos">Промокоды и слоты</button>
+        <button type="button" class="admin-tab" data-admin-tab="inquiries">Заявки B2B</button>
+      </div>
+
+      <div id="admin-tab-content"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo-main" style="color:#FAF8F3;text-align:left;text-indent:0;">PANDORA</div>
+          <p style="font-size:13px;color:rgba(250,248,243,0.75);max-width:300px;margin-top:10px;">
+            Дом премиальных цветов в Бишкеке. Цветы, букеты, шары, игрушки, стабилизированные композиции и праздничное оформление.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Контакты</div>
+          <ul class="footer-list">
+            <li><a href="tel:+996772070067">+996 772 07 00 67</a></li>
+            <li><a href="https://wa.me/996704550000" target="_blank" rel="noopener">WhatsApp: +996 704 55 00 00</a></li>
+            <li><a href="mailto:pandoraflowers312@gmail.com">pandoraflowers312@gmail.com</a></li>
+            <li>Ежедневно: 09:00 – 24:00</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Навигация</div>
+          <ul class="footer-list">
+            <li><a href="#collection">Коллекция</a></li>
+            <li><a href="#atelier">Ателье букета</a></li>
+            <li><a href="#about">О доме Pandora</a></li>
+            <li><a href="?view=admin" id="footer-admin-link">Админ-панель</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Сообщество и карты</div>
+          <ul class="footer-list">
+            <li><a href="https://instagram.com/pandora__flowers" target="_blank" rel="noopener">@pandora__flowers (90 338)</a></li>
+            <li><a href="https://2gis.kg/bishkek/firm/70000001033531208" target="_blank" rel="noopener">2ГИС · БЦ Sphera (4.9 ★)</a></li>
+            <li><a href="https://2gis.kg/bishkek/firm/70000001044560083" target="_blank" rel="noopener">2ГИС · Юнусалиева, 40а/2 (4.7 ★)</a></li>
+            <li><a href="https://yandex.ru/maps/org/pandora_flowers/174030887177/" target="_blank" rel="noopener">Яндекс Карты</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pandora flowers, Бишкек. Демонстрационная витрина и админ-панель.</span>
+        <span>Оплата: MBANK · Optima Bank · Элсом · QR · Visa / Mastercard · Apple Pay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACKDROP -->
+  <div class="backdrop" id="global-backdrop"></div>
+
+  <!-- SERVICES DRAWER -->
+  <aside class="drawer" id="services-drawer" aria-label="Сервисы Pandora">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Сервисы Pandora</h2>
+      <button type="button" class="close-btn" id="close-services-btn" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="services-tabs" id="services-tabs">
+        <button type="button" class="srv-tab active" data-srv="quiz">Квиз 15 сек</button>
+        <button type="button" class="srv-tab" data-srv="tracker">Трекер + фото</button>
+        <button type="button" class="srv-tab" data-srv="club">Pandora Club</button>
+        <button type="button" class="srv-tab" data-srv="gifts">Сертификат и даты</button>
+        <button type="button" class="srv-tab" data-srv="b2b">Ивенты и B2B</button>
+        <button type="button" class="srv-tab" data-srv="info">Уход, FAQ, Язык</button>
+      </div>
+      <div id="services-content"></div>
+    </div>
+  </aside>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <aside class="drawer" id="cart-drawer" aria-label="Корзина и оформление">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="cart-drawer-title">Корзина</h2>
+      <button type="button" class="close-btn" id="close-cart-btn" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer" id="cart-drawer-footer"></div>
+  </aside>
+
+  <!-- PRODUCT DETAIL / FAVORITES / PAYMENT MODAL -->
+  <div class="modal" id="center-modal" role="dialog" aria-modal="true" aria-labelledby="center-modal-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="center-modal-title">Детали</h2>
+      <button type="button" class="close-btn" id="close-modal-btn" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="center-modal-body"></div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+</body>
+</html>
